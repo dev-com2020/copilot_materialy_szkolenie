@@ -1,0 +1,31 @@
+Data,Produkt,Kategoria,Region,Ilosc,Cena_jednostkowa,Przychod
+2024-01-01,Laptop Dell XPS,Elektronika,Północ,15,3500,52500
+2024-01-01,Monitor Samsung 27",Elektronika,Północ,25,1200,30000
+2024-01-01,Klawiatura Logitech,Akcesoria,Południe,50,150,7500
+2024-01-02,Laptop HP ProBook,Elektronika,Wschód,12,2800,33600
+2024-01-02,Mysz bezprzewodowa,Akcesoria,Zachód,75,80,6000
+2024-01-03,Słuchawki Sony,Audio,Północ,30,350,10500
+2024-01-03,Tablet iPad Air,Elektronika,Południe,20,2500,50000
+2024-01-04,Kamera internetowa,Akcesoria,Wschód,40,250,10000
+2024-01-05,Laptop Lenovo ThinkPad,Elektronika,Zachód,18,3200,57600
+2024-01-05,Głośniki Bose,Audio,Północ,15,800,12000
+2024-01-08,Monitor LG 32",Elektronika,Południe,22,1500,33000
+2024-01-08,Klawiatura mechaniczna,Akcesoria,Wschód,35,200,7000
+2024-01-09,Laptop Apple MacBook,Elektronika,Zachód,10,5500,55000
+2024-01-10,Słuchawki Bose,Audio,Północ,25,450,11250
+2024-01-11,Tablet Samsung Galaxy,Elektronika,Południe,30,1800,54000
+2024-01-12,Mysz gamingowa,Akcesoria,Wschód,60,120,7200
+2024-01-15,Laptop Asus ROG,Elektronika,Zachód,8,4200,33600
+2024-01-15,Monitor Dell 24",Elektronika,Północ,28,900,25200
+2024-01-16,Klawiatura Apple,Akcesoria,Południe,20,300,6000
+2024-01-17,Słuchawki JBL,Audio,Wschód,45,200,9000
+2024-01-18,Laptop MSI Gaming,Elektronika,Zachód,6,4800,28800
+2024-01-19,Tablet Microsoft Surface,Elektronika,Północ,15,2200,33000
+2024-01-22,Mysz ergonomiczna,Akcesoria,Południe,40,100,4000
+2024-01-23,Głośniki JBL,Audio,Wschód,20,600,12000
+2024-01-24,Laptop Acer Swift,Elektronika,Zachód,14,2600,36400
+2024-01-25,Monitor Asus 27",Elektronika,Północ,18,1100,19800
+2024-01-26,Klawiatura gamingowa,Akcesoria,Południe,30,250,7500
+2024-01-29,Słuchawki Apple AirPods,Audio,Wschód,50,800,40000
+2024-01-30,Laptop Dell Inspiron,Elektronika,Zachód,16,2400,38400
+2024-01-31,Tablet Lenovo,Elektronika,Północ,25,1500,37500
