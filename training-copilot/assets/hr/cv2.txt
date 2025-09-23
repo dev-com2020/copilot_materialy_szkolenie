@@ -1,0 +1,5 @@
+Imię: Bartosz Nowak
+Doświadczenie: 1.5 roku jako Junior Data Analyst w fintech
+Umiejętności: SQL (podstawy), Excel (średnio‑zaaw.), Power BI (podstawy)
+Język: angielski C1
+Dodatkowo: Tableau (podstawy), komunikacja z biznesem

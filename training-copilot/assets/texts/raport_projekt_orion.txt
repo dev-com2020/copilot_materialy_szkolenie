@@ -1,0 +1,11 @@
+Sekcja 1: Cel
+Projekt Orion zakłada migrację kluczowych usług do chmury w trzech falach. Celem jest redukcja kosztów infrastruktury o 25% w ciągu 12 miesięcy oraz podniesienie dostępności do 99.95%.
+
+Sekcja 2: Postęp
+Faza 1 została zrealizowana w 85%. Zakończono przeniesienie usług niekrytycznych i przygotowano landing zone. Zespół bezpieczeństwa zatwierdził polityki zgodności.
+
+Sekcja 3: Ryzyka
+Opóźnienia w integracji systemu płatności (ryzyko żółte). Braki kompetencyjne w obszarze IaC (ryzyko czerwone). Ograniczona pojemność zespołu sieci (ryzyko żółte).
+
+Sekcja 4: Działania
+Szkolenie IaC dla 6 inżynierów. Warsztaty z dostawcą płatności. Rekrutacja 1 inżyniera sieciowego kontraktowego. Przegląd kosztów storage i polityk backupu.

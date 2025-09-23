@@ -1,0 +1,10 @@
+Temat: Aktualizacja projektu i propozycja terminu spotkania
+
+Szanowni Państwo,
+
+przesyłam aktualizację statusu wdrożenia. Po stronie integracji API pojawiły się dwie kwestie wymagające doprecyzowania zakresu: mapping pól i harmonogram synchronizacji. Proponuję krótkie spotkanie, aby potwierdzić szczegóły i uniknąć opóźnień.
+
+Czy pasuje Państwu wtorek 10:00–10:30 lub środa 14:00–14:30? Agenda: 1) potwierdzenie zakresu, 2) ryzyka i działania, 3) plan na najbliższy sprint.
+
+Z wyrazami szacunku,
+Zespół Wdrożeniowy

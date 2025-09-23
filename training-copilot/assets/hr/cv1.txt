@@ -1,0 +1,5 @@
+Imię: Anna Kowalska
+Doświadczenie: 3 lata jako Data Analyst w e‑commerce
+Umiejętności: SQL (średnio‑zaaw.), Excel (zaaw.), Power BI (średnio‑zaaw.)
+Język: angielski B2
+Dodatkowo: podstawy Python, praca z Google Analytics
