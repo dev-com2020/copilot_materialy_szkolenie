@@ -1,0 +1,6 @@
+Data,Region,Klient,Produkt,Przychod,Koszt,Status
+2025-01-05,PL-N,ACME,Alpha,15000,9000,Wygrana
+2025-01-08,PL-C,Globex,Beta,22000,14000,Przegrana
+2025-01-15,PL-S,Innotech,Alpha,18000,10000,Wygrana
+2025-01-20,PL-N,ACME,Gamma,12000,8000,W toku
+2025-02-02,PL-C,Globex,Beta,26000,16000,Wygrana
