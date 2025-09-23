@@ -10,6 +10,7 @@ Kompletny zestaw materiałów do nauki języka T-SQL (Microsoft SQL Server) zawi
 | `cwiczenia_tsql.md` | **Ćwiczenia praktyczne** z kompletnymi rozwiązaniami |
 | `create_database.sql` | Skrypt tworzący strukturę bazy danych |
 | `insert_sample_data.sql` | Skrypt z przykładowymi danymi |
+| `test_database.sql` | Skrypt testowy weryfikujący poprawność instalacji |
 | `database_setup_instructions.md` | **Instrukcje instalacji** i konfiguracji |
 
 ## 🎯 Tematyka kursu
@@ -75,6 +76,8 @@ Dostawcy (5 rekordów)
 USE KursTSQL;
 SELECT COUNT(*) AS LiczbaProduktow FROM Produkty;  -- powinno zwrócić 28
 ```
+
+**Jeśli wystąpią błędy**: Uruchom plik `test_database.sql` aby zdiagnozować problem lub sprawdź sekcję "Rozwiązywanie problemów" w `database_setup_instructions.md`.
 
 ### 4. Rozpoczęcie nauki
 Otwórz `kurs_tsql_materialy.md` i zacznij od rozdziału 1.

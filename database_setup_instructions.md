@@ -147,6 +147,8 @@ Invoke-Sqlcmd -ServerInstance "localhost\SQLEXPRESS" -Username "sa" -Password "T
 4. **Wykonaj zapytanie** (F5)
 5. **Sprawdź komunikaty** w oknie Messages - powinny pokazać statystyki załadowanych danych
 
+⚠️ **WAŻNE**: Jeśli wystąpi błąd podczas pierwszego uruchomienia, ponów próbę. Skrypty są napisane tak, aby można było je uruchamiać wielokrotnie.
+
 ### Alternatywnie przez wiersz poleceń:
 
 ```cmd
@@ -159,6 +161,7 @@ sqlcmd -S localhost\SQLEXPRESS -U sa -P TwojeHasło -d KursTSQL -i insert_sample
 
 ### Sprawdź czy wszystko działa poprawnie:
 
+#### Opcja A: Podstawowa weryfikacja
 ```sql
 -- Sprawdź czy baza została utworzona
 SELECT name FROM sys.databases WHERE name = 'KursTSQL';
@@ -187,6 +190,9 @@ FROM Produkty p
 LEFT JOIN Kategorie k ON p.KategoriaID = k.KategoriaID
 ORDER BY p.Cena DESC;
 ```
+
+#### Opcja B: Kompletna weryfikacja (zalecana)
+Uruchom plik `test_database.sql` - zawiera kompleksowe testy integralności danych i przykładowe zapytania z kursu.
 
 **Oczekiwane wyniki:**
 - Kategorie: 7 rekordów

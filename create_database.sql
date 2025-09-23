@@ -13,46 +13,43 @@ USE KursTSQL;
 GO
 
 -- ========================================
--- TWORZENIE TABEL
+-- USUWANIE TABEL W ODPOWIEDNIEJ KOLEJNOŚCI (od dziecka do rodzica)
 -- ========================================
 
--- Tabela Kategorie
+-- Najpierw usuwamy tabele zależne (child tables)
+IF OBJECT_ID('Produkty_Dostawcy', 'U') IS NOT NULL
+    DROP TABLE Produkty_Dostawcy;
+
+IF OBJECT_ID('SzczegółyZamowienia', 'U') IS NOT NULL
+    DROP TABLE SzczegółyZamowienia;
+
+IF OBJECT_ID('Zamowienia', 'U') IS NOT NULL
+    DROP TABLE Zamowienia;
+
+IF OBJECT_ID('Produkty', 'U') IS NOT NULL
+    DROP TABLE Produkty;
+
+-- Następnie tabele nadrzędne (parent tables)
+IF OBJECT_ID('Klienci', 'U') IS NOT NULL
+    DROP TABLE Klienci;
+
 IF OBJECT_ID('Kategorie', 'U') IS NOT NULL
     DROP TABLE Kategorie;
-GO
 
+IF OBJECT_ID('Dostawcy', 'U') IS NOT NULL
+    DROP TABLE Dostawcy;
+
+-- ========================================
+-- TWORZENIE TABEL W ODPOWIEDNIEJ KOLEJNOŚCI (od rodzica do dziecka)
+-- ========================================
+
+-- Najpierw tabele nadrzędne (parent tables)
 CREATE TABLE Kategorie (
     KategoriaID INT IDENTITY(1,1) PRIMARY KEY,
     NazwaKategorii NVARCHAR(50) NOT NULL,
     Opis NVARCHAR(255),
     DataUtworzenia DATETIME2 DEFAULT SYSDATETIME()
 );
-
--- Tabela Produkty
-IF OBJECT_ID('Produkty', 'U') IS NOT NULL
-    DROP TABLE Produkty;
-GO
-
-CREATE TABLE Produkty (
-    ProduktID INT IDENTITY(1,1) PRIMARY KEY,
-    Nazwa NVARCHAR(100) NOT NULL,
-    KodProduktu NVARCHAR(20) UNIQUE NOT NULL,
-    KategoriaID INT,
-    Cena DECIMAL(10,2) NOT NULL,
-    StanMagazynowy INT DEFAULT 0,
-    MinimalnyStanMagazynowy INT DEFAULT 5,
-    MaxymalnyStanMagazynowy INT DEFAULT 100,
-    Opis NVARCHAR(500),
-    DataDodania DATETIME2 DEFAULT SYSDATETIME(),
-    TerminWaznosci DATE,
-    CzyAktywny BIT DEFAULT 1,
-    FOREIGN KEY (KategoriaID) REFERENCES Kategorie(KategoriaID)
-);
-
--- Tabela Klienci
-IF OBJECT_ID('Klienci', 'U') IS NOT NULL
-    DROP TABLE Klienci;
-GO
 
 CREATE TABLE Klienci (
     KlientID INT IDENTITY(1,1) PRIMARY KEY,
@@ -70,10 +67,35 @@ CREATE TABLE Klienci (
     Uwagi NVARCHAR(500)
 );
 
--- Tabela Zamowienia
-IF OBJECT_ID('Zamowienia', 'U') IS NOT NULL
-    DROP TABLE Zamowienia;
-GO
+CREATE TABLE Dostawcy (
+    DostawcaID INT IDENTITY(1,1) PRIMARY KEY,
+    NazwaFirmy NVARCHAR(100) NOT NULL,
+    KontaktOsoba NVARCHAR(100),
+    Email NVARCHAR(100),
+    Telefon NVARCHAR(20),
+    Adres NVARCHAR(200),
+    Miasto NVARCHAR(50),
+    KrajID NVARCHAR(3) DEFAULT 'PL',
+    DataWspółpracy DATE DEFAULT GETDATE(),
+    CzyAktywny BIT DEFAULT 1
+);
+
+-- Następnie tabele zależne (child tables)
+CREATE TABLE Produkty (
+    ProduktID INT IDENTITY(1,1) PRIMARY KEY,
+    Nazwa NVARCHAR(100) NOT NULL,
+    KodProduktu NVARCHAR(20) UNIQUE NOT NULL,
+    KategoriaID INT,
+    Cena DECIMAL(10,2) NOT NULL,
+    StanMagazynowy INT DEFAULT 0,
+    MinimalnyStanMagazynowy INT DEFAULT 5,
+    MaxymalnyStanMagazynowy INT DEFAULT 100,
+    Opis NVARCHAR(500),
+    DataDodania DATETIME2 DEFAULT SYSDATETIME(),
+    TerminWaznosci DATE,
+    CzyAktywny BIT DEFAULT 1,
+    FOREIGN KEY (KategoriaID) REFERENCES Kategorie(KategoriaID)
+);
 
 CREATE TABLE Zamowienia (
     ZamowienieID INT IDENTITY(1,1) PRIMARY KEY,
@@ -88,11 +110,6 @@ CREATE TABLE Zamowienia (
     FOREIGN KEY (KlientID) REFERENCES Klienci(KlientID)
 );
 
--- Tabela Szczegoly Zamowienia
-IF OBJECT_ID('SzczegółyZamowienia', 'U') IS NOT NULL
-    DROP TABLE SzczegółyZamowienia;
-GO
-
 CREATE TABLE SzczegółyZamowienia (
     SzczegolyID INT IDENTITY(1,1) PRIMARY KEY,
     ZamowienieID INT NOT NULL,
@@ -103,29 +120,6 @@ CREATE TABLE SzczegółyZamowienia (
     FOREIGN KEY (ZamowienieID) REFERENCES Zamowienia(ZamowienieID),
     FOREIGN KEY (ProduktID) REFERENCES Produkty(ProduktID)
 );
-
--- Tabela Dostawcy (dodatkowa)
-IF OBJECT_ID('Dostawcy', 'U') IS NOT NULL
-    DROP TABLE Dostawcy;
-GO
-
-CREATE TABLE Dostawcy (
-    DostawcaID INT IDENTITY(1,1) PRIMARY KEY,
-    NazwaFirmy NVARCHAR(100) NOT NULL,
-    KontaktOsoba NVARCHAR(100),
-    Email NVARCHAR(100),
-    Telefon NVARCHAR(20),
-    Adres NVARCHAR(200),
-    Miasto NVARCHAR(50),
-    KrajID NVARCHAR(3) DEFAULT 'PL',
-    DataWspółpracy DATE DEFAULT GETDATE(),
-    CzyAktywny BIT DEFAULT 1
-);
-
--- Tabela Produkty_Dostawcy (relacja wiele do wielu)
-IF OBJECT_ID('Produkty_Dostawcy', 'U') IS NOT NULL
-    DROP TABLE Produkty_Dostawcy;
-GO
 
 CREATE TABLE Produkty_Dostawcy (
     ProduktDostawcaID INT IDENTITY(1,1) PRIMARY KEY,
