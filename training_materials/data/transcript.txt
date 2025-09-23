@@ -1,0 +1,5 @@
+U: Sprzedaż w marcu spadła w regionie North dla Alpha. Dlaczego?
+M: Mniej leadów i konkurencja z ceną.
+F: Rabaty na Beta w South zwiększyły wolumen, ale obniżyły marżę.
+U: Co rekomendujecie na Q2?
+M: Test A/B z cenami w North, zwiększyć budżet na leady.
